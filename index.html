@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>gif89a</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>write a gif in hexadecimal</header>
+
+    <main>
+      <section class="editor">
+        <pre id="gutter"></pre>
+        <textarea
+          id="code"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+        ></textarea>
+      </section>
+      <div id="divider"></div>
+      <section class="preview" id="stage">
+        <img id="out" alt="" />
+        <button id="export">export .gif</button>
+      </section>
+    </main>
+
+    <div id="explain"></div>
+
+    <pre id="console"></pre>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

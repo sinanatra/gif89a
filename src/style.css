@@ -1,0 +1,145 @@
+:root {
+  --background: #fff;
+  --panel: #f7f7f7;
+  --ink: #111;
+  --quiet: #ccc;
+  --line: #ddd;
+  --error: #c33;
+  --highlight: #f3ff6b;
+  --font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto 9rem;
+  font: 13px/1.5 var(--font);
+  color: var(--ink);
+  background: var(--background);
+}
+
+header {
+  padding: 0px 5px;
+  font-size: 18px;
+  background: var(--highlight);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--background);
+  cursor: pointer;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 50% auto 1fr;
+  min-height: 0;
+}
+
+.editor {
+  display: flex;
+  min-height: 0;
+}
+
+#divider {
+  width: 7px;
+  margin: 0 -3px;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+  background: var(--line);
+  background-clip: padding-box;
+  cursor: col-resize;
+  z-index: 1;
+  touch-action: none;
+}
+
+#gutter {
+  margin: 0;
+  padding: 0.8rem 0.5rem;
+  min-width: 3.5em;
+  text-align: right;
+  color: var(--quiet);
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+  user-select: none;
+  font: inherit;
+}
+
+#gutter .error {
+  color: var(--background);
+  background: var(--error);
+}
+
+#code {
+  flex: 1;
+  margin: 0;
+  padding: 0.8rem;
+  border: 0;
+  outline: 0;
+  resize: none;
+  font: inherit;
+  white-space: pre;
+  overflow: auto;
+  tab-size: 2;
+}
+
+.preview {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  overflow: auto;
+  min-height: 0;
+  background: var(--panel);
+}
+
+#export {
+  margin-bottom: 0.8rem;
+}
+
+#out {
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+#out:not([src]) {
+  display: none;
+}
+
+#explain {
+  padding: 0.4rem 0.8rem;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+#console {
+  margin: 0;
+  padding: 0.5rem 0.8rem;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 12px;
+}
+
+#console .error {
+  color: var(--error);
+}
+
+::selection {
+  background: var(--highlight);
+}
