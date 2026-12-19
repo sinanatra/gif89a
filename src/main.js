@@ -2,6 +2,7 @@ import { parseHex } from './hex.js'
 import { checkGif } from './gif.js'
 import { toggleComment } from './comments.js'
 import { drawDiagram } from './diagram.js'
+import { presets } from './presets.js'
 import template from './template.hex?raw'
 
 const editor = document.getElementById('code')
@@ -11,6 +12,7 @@ const stage = document.getElementById('stage')
 const output = document.getElementById('console')
 const explanation = document.getElementById('explain')
 const exportButton = document.getElementById('export')
+const presetMenu = document.getElementById('presets')
 
 let previewUrl = null
 let errorLines = new Set()
@@ -91,7 +93,7 @@ function fitPreview() {
   const height = preview.naturalHeight
   if (!width) return
   const margin = 32
-  const availableHeight = stage.clientHeight - exportButton.offsetHeight - margin
+  const availableHeight = stage.clientHeight - margin
   const scale = Math.max(1, Math.floor(Math.min((stage.clientWidth - margin) / width, availableHeight / height)))
   preview.style.width = `${width * scale}px`
   preview.style.height = `${height * scale}px`
@@ -117,7 +119,12 @@ editor.addEventListener('keydown', event => {
     event.preventDefault()
     toggleComment(editor)
   }
-  // execCommand keeps the browser's undo history, setting .value would wipe it
+  const isUndo = event.key === 'z' && (event.metaKey || event.ctrlKey) && !event.shiftKey
+  if (isUndo && editor.value === presetText) {
+    event.preventDefault()
+    presetText = null
+    replaceText(textBeforePreset)
+  }
   if (event.key === 'Tab') {
     event.preventDefault()
     document.execCommand('insertText', false, '  ')
@@ -130,6 +137,34 @@ exportButton.onclick = () => {
   link.href = previewUrl
   link.download = 'out.gif'
   link.click()
+}
+
+for (const { name } of presets) presetMenu.add(new Option(name))
+presetMenu.onchange = () => {
+  openPreset(presets.find(preset => preset.name === presetMenu.value))
+  presetMenu.value = ''
+}
+
+let presetText = null
+let textBeforePreset = null
+
+async function openPreset(preset) {
+  try {
+    const text = await preset.load()
+    if (editor.value !== presetText) textBeforePreset = editor.value
+    presetText = text
+    replaceText(text)
+  } catch (error) {
+    output.innerHTML = `<span class="error">${escapeHtml(error.message)}</span>`
+  }
+}
+
+function replaceText(text) {
+  editor.value = text
+  editor.focus()
+  editor.setSelectionRange(0, 0)
+  editor.scrollTop = 0
+  run()
 }
 
 window.addEventListener('resize', fitPreview)

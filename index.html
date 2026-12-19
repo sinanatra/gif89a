@@ -14,7 +14,13 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <header>write gifs in hexadecimal</header>
+    <header>
+      <select id="presets" aria-label="presets">
+        <option value="">Presets</option>
+      </select>
+      <h1>gif89a</h1>
+      <button id="export">Export</button>
+    </header>
 
     <main>
       <section class="editor">
@@ -29,7 +35,6 @@
       <div id="divider"></div>
       <section class="preview" id="stage">
         <img id="out" alt="" />
-        <button id="export">export .gif</button>
       </section>
     </main>
 

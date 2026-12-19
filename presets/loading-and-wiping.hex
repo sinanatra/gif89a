@@ -3,7 +3,7 @@
 47 49 46 38 39 61
 18 00 20 00   # size
 91 00 00
-ff ff ff   # white
+DC DC DC   # grey
 00 00 00   # black
 00 00 00
 00 00 00
