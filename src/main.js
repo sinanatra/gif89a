@@ -120,10 +120,10 @@ editor.addEventListener('keydown', event => {
     toggleComment(editor)
   }
   const isUndo = event.key === 'z' && (event.metaKey || event.ctrlKey) && !event.shiftKey
-  if (isUndo && editor.value === presetText) {
+  if (isUndo && editor.value === openedText) {
     event.preventDefault()
-    presetText = null
-    replaceText(textBeforePreset)
+    openedText = null
+    replaceText(textBeforeOpening)
   }
   if (event.key === 'Tab') {
     event.preventDefault()
@@ -131,12 +131,29 @@ editor.addEventListener('keydown', event => {
   }
 })
 
-exportButton.onclick = () => {
-  if (!previewUrl) return
+function download(url, name) {
   const link = document.createElement('a')
-  link.href = previewUrl
-  link.download = 'out.gif'
+  link.href = url
+  link.download = name
   link.click()
+}
+
+exportButton.onclick = () => {
+  if (previewUrl) download(previewUrl, 'out.gif')
+}
+
+document.getElementById('save').onclick = () => {
+  const url = URL.createObjectURL(new Blob([editor.value], { type: 'text/plain' }))
+  download(url, 'out.hex')
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+const fileInput = document.getElementById('file')
+document.getElementById('open').onclick = () => fileInput.click()
+fileInput.onchange = async () => {
+  const [file] = fileInput.files
+  fileInput.value = ''
+  if (file) openText(await file.text())
 }
 
 for (const { name } of presets) presetMenu.add(new Option(name))
@@ -145,18 +162,21 @@ presetMenu.onchange = () => {
   presetMenu.value = ''
 }
 
-let presetText = null
-let textBeforePreset = null
+let openedText = null
+let textBeforeOpening = null
 
 async function openPreset(preset) {
   try {
-    const text = await preset.load()
-    if (editor.value !== presetText) textBeforePreset = editor.value
-    presetText = text
-    replaceText(text)
+    openText(await preset.load())
   } catch (error) {
     output.innerHTML = `<span class="error">${escapeHtml(error.message)}</span>`
   }
+}
+
+function openText(text) {
+  if (editor.value !== openedText) textBeforeOpening = editor.value
+  openedText = text
+  replaceText(text)
 }
 
 function replaceText(text) {

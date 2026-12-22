@@ -46,9 +46,16 @@ h1 {
   font-weight: 400;
 }
 
-#presets,
-#export {
-  justify-self: start;
+header nav {
+  display: flex;
+}
+
+header .right {
+  justify-self: end;
+}
+
+header select,
+header button {
   padding: 0 5px;
   border: 0;
   font: inherit;
@@ -57,22 +64,18 @@ h1 {
   cursor: pointer;
 }
 
-#presets {
+header select {
   appearance: none;
   field-sizing: content;
 }
 
-#presets option {
+header option {
   color: var(--ink);
   background: var(--background);
 }
 
-#export {
-  justify-self: end;
-}
-
-#presets:hover,
-#export:hover {
+header select:hover,
+header button:hover {
   color: var(--menu-hover);
 }
 
